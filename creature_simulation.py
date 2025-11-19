@@ -18,6 +18,26 @@ class Creature:
     def __str__(self):
         return f"{self.name} (HP: {self.hp})"
     
+class FlyingCreature(Creature):
+    def __init__(self, name, hp, attack_power, altitude):
+        super().__init__(name, hp, attack_power)
+        self.altitude = 0
+
+    def fly_to(self, new_altitude):
+        self.altitude = new_altitude + self.altitude
+        print(f"{self.name} flies to altitude {new_altitude} meters.")
+
+    def attack(self, target):
+        if not self.is_alive():
+            print(f"{self.name} cannot attack because it is defeated.")
+            return
+
+        print(f"{self.name} swoops down from altitude {self.altitude}!")
+        self.altitude = 0
+        print(f"{self.name} performs an aerial attack on  {target.name} for {self.attack_power} damage!")
+        target.hp -= self.attack_power
+
+    
 class SwimmingCreature(Creature):
     def __init__(self, name, hp, attack_power, depth):
         super().__init__(name, hp, attack_power)
@@ -25,6 +45,7 @@ class SwimmingCreature(Creature):
 
     def dive_to(self, new_depth):
         self.depth = self.depth + new_depth
+        print(f"Aqua Serpent dives to depth {self.depth} meters.")
 
     def attack(self, target):
         if not self.is_alive():
@@ -88,10 +109,29 @@ if __name__ == "__main__":
 
     print("=== Tests Completed ===\n")
 
+    print("=== FlyingCreature Tests ===\n")
+    # Test 7: Flying Creature
+    SH = FlyingCreature("Sky Hawk", 40, 8, 0)
+    Dum = Creature("Dummy", 40, 0)
+    SH.fly_to(120)
+    print(f"Altitude should be 120 → Actual: {SH.altitude}")
+    SH.attack(Dum)
+    print("Practice Dummy HP is now 32")
+    print(f"Dummy HP should be 32 → Actual: {Dum.hp}")
+    Dum.attack(SH)
+    print()
+
+    print("=== Tests Cpompleted ===\n")
+
     print("=== SwimmingCreature Tests ===")
     # Test 8 : Aqua creature
     AS = SwimmingCreature("Aqua Serpent", 30, 7, 0)
     Dum = Creature("Practice Dummy", 40, 0)
     AS.dive_to(30)
-    print("Aqua Serpent dives to depth 30 meters.")
-    print(f"Depth should be 30 → Actual: {self.depth}")
+    print(f"Depth should be 30 → Actual: {AS.depth}")
+    AS.attack(Dum)
+    print("Practice Dummy HP is now 33")
+    print(f"Dummy HP should be 33 → Actual: {Dum.hp}")
+    print()
+
+    print("=== Tests Cpompleted ===")
