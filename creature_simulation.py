@@ -17,6 +17,25 @@ class Creature:
 
     def __str__(self):
         return f"{self.name} (HP: {self.hp})"
+    
+class SwimmingCreature(Creature):
+    def __init__(self, name, hp, attack_power, depth):
+        super().__init__(name, hp, attack_power)
+        self.depth = 0
+
+    def dive_to(self, new_depth):
+        self.depth = self.depth + new_depth
+
+    def attack(self, target):
+        if not self.is_alive():
+            print(f"{self.name} cannot attack because it is defeated.")
+            return
+
+        print(f"{self.name} attacks from underwater at depth {self.depth}")
+        self.depth = 0
+        print(f"It splashes {target.name} for {self.attack_power} damage!")
+        target.hp -= self.attack_power
+
 
 if __name__ == "__main__":
     print("=== Creature Class Tests ===\n")
@@ -67,4 +86,12 @@ if __name__ == "__main__":
     print(f"Slime should be at HP 0 → Actual: {slime.hp}")
     print()
 
-    print("=== Tests Completed ===")
+    print("=== Tests Completed ===\n")
+
+    print("=== SwimmingCreature Tests ===")
+    # Test 8 : Aqua creature
+    AS = SwimmingCreature("Aqua Serpent", 30, 7, 0)
+    Dum = Creature("Practice Dummy", 40, 0)
+    AS.dive_to(30)
+    print("Aqua Serpent dives to depth 30 meters.")
+    print(f"Depth should be 30 → Actual: {self.depth}")
