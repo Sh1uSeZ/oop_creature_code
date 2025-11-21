@@ -45,7 +45,7 @@ class SwimmingCreature(Creature):
 
     def dive_to(self, new_depth):
         self.depth = self.depth + new_depth
-        print(f"Aqua Serpent dives to depth {self.depth} meters.")
+        print(f"{self.name} dives to depth {self.depth} meters.")
 
     def attack(self, target):
         if not self.is_alive():
@@ -56,6 +56,39 @@ class SwimmingCreature(Creature):
         self.depth = 0
         print(f"It splashes {target.name} for {self.attack_power} damage!")
         target.hp -= self.attack_power
+
+class FireCreature(Creature):
+    def __init__(self, name, hp, attack_power, fire_level):
+        super().__init__(name, hp, attack_power)
+        self.fire_level = 0
+
+    def emit_fire(self, new_fire_level):
+        if new_fire_level > 100:
+            new_fire_level = 100
+        self.fire_level = self.fire_level + new_fire_level
+        print(f"{self.name} Charged its fire power by {self.fire_level}")
+
+        if 51 <= new_fire_level <= 100:
+            print(f"{self.name} fire power is higher than usual, The area around started to set on fire.")
+            print(f"There's now a chance that {self.name} dealed extra one time burning damage")
+
+
+    def attack(self, target):
+        import random
+        if not self.is_alive():
+            print(f"{self.name} cannot attack because it is defeated.")
+            return
+
+        print(f"{self.name} used its fire breath at level {self.fire_level}")
+        self.depth = 0
+        print(f"It ignited {target.name} for {self.attack_power} damage!")
+        target.hp -= self.attack_power
+        if 51 <= self.fire_level <= 100:
+            chance = random.randint(1,2)
+            if chance == 2:
+                self.fire_level = self.fire_level*0.01*self.attack_power
+                print(f"The fire surrounded started to dance. dealing an extra {self.fire_level} damage!")
+                target.hp -= self.fire_level
 
 
 if __name__ == "__main__":
@@ -135,3 +168,17 @@ if __name__ == "__main__":
     print()
 
     print("=== Tests Cpompleted ===")
+
+    print("\n=== FireCreature Tests ===\n")
+    # Test 9 : Fire Creature
+    Xer = FireCreature("Dark Flame Lord, Xersitz", 30, 7, 0)
+    Dum = Creature("Practice Dummy", 40, 0)
+    Xer.emit_fire(100)
+    print(f"Fire level should be 100 → Actual: {Xer.fire_level}")
+    Xer.attack(Dum)
+    print("Practice Dummy HP is now 33 - 7 if chance of fire.")
+    print(f"Dummy HP should be 33 or 26 → Actual: {Dum.hp}")
+    print()
+
+    print("=== Tests Cpompleted ===")
+    print()
